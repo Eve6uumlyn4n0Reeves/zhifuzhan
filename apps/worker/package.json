@@ -1,0 +1,35 @@
+{
+  "name": "@payment-platform/worker",
+  "version": "0.1.0",
+  "description": "Background job processing worker",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@payment-platform/database": "workspace:*",
+    "@payment-platform/shared": "workspace:*",
+    "bullmq": "^4.0.0",
+    "ioredis": "^5.3.0",
+    "dotenv": "^16.3.0",
+    "pino": "^8.15.0",
+    "pino-pretty": "^10.2.0",
+    "cron": "^3.1.0",
+    "axios": "^1.6.0",
+    "prom-client": "^14.2.0",
+    "@opentelemetry/sdk-node": "^0.46.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.46.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.46.0",
+    "@opentelemetry/resources": "^1.17.0",
+    "@opentelemetry/semantic-conventions": "^1.17.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "@types/cron": "^2.0.0",
+    "tsx": "^4.0.0"
+  }
+}

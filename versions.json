@@ -1,0 +1,295 @@
+{
+  "$schema": "./schemas/versions.schema.json",
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-08-19",
+    "description": "企业级支付平台技术栈版本基线",
+    "maintainer": "技术架构团队"
+  },
+  "runtime": {
+    "node": {
+      "version": "20.x",
+      "lts": true,
+      "description": "Node.js LTS版本，提供长期支持",
+      "constraints": {
+        "minimum": "20.0.0",
+        "recommended": "20.11.0"
+      }
+    },
+    "typescript": {
+      "version": "5.2+",
+      "description": "TypeScript编译器版本",
+      "constraints": {
+        "minimum": "5.2.0",
+        "recommended": "5.3.3"
+      }
+    }
+  },
+  "backend": {
+    "framework": {
+      "nestjs": {
+        "version": "10.x",
+        "description": "企业级Node.js框架",
+        "constraints": {
+          "minimum": "10.0.0",
+          "recommended": "10.3.0"
+        },
+        "plugins": [
+          "@nestjs/common",
+          "@nestjs/core",
+          "@nestjs/platform-fastify"
+        ]
+      },
+      "fastify": {
+        "version": "4.x",
+        "description": "高性能HTTP服务器",
+        "constraints": {
+          "minimum": "4.24.0",
+          "recommended": "4.25.2"
+        }
+      }
+    },
+    "database": {
+      "postgresql": {
+        "version": "15.x/16.x",
+        "description": "主数据库",
+        "constraints": {
+          "minimum": "15.0",
+          "recommended": "16.1"
+        },
+        "extensions": [
+          "uuid-ossp",
+          "pg_stat_statements",
+          "pg_trgm"
+        ]
+      },
+      "drizzle": {
+        "version": "0.29+",
+        "description": "TypeScript ORM",
+        "constraints": {
+          "minimum": "0.29.0",
+          "recommended": "0.29.3"
+        },
+        "packages": [
+          "drizzle-orm",
+          "drizzle-kit"
+        ]
+      }
+    },
+    "cache": {
+      "redis": {
+        "version": "7.x",
+        "description": "缓存和会话存储",
+        "constraints": {
+          "minimum": "7.0.0",
+          "recommended": "7.2.4"
+        }
+      },
+      "ioredis": {
+        "version": "5.x",
+        "description": "Redis客户端",
+        "constraints": {
+          "minimum": "5.3.0",
+          "recommended": "5.3.2"
+        }
+      }
+    },
+    "queue": {
+      "bullmq": {
+        "version": "4.x",
+        "description": "任务队列处理",
+        "constraints": {
+          "minimum": "4.15.0",
+          "recommended": "4.17.0"
+        }
+      }
+    },
+    "auth": {
+      "keycloak": {
+        "version": "22.x",
+        "description": "身份认证与授权",
+        "constraints": {
+          "minimum": "22.0.0",
+          "recommended": "22.0.5"
+        }
+      },
+      "nest-keycloak-connect": {
+        "version": "1.x",
+        "description": "NestJS Keycloak集成",
+        "constraints": {
+          "minimum": "1.9.0",
+          "recommended": "1.9.5"
+        }
+      }
+    }
+  },
+  "frontend": {
+    "framework": {
+      "nextjs": {
+        "version": "14.x",
+        "description": "React全栈框架",
+        "constraints": {
+          "minimum": "14.0.0",
+          "recommended": "14.1.0"
+        },
+        "features": [
+          "App Router",
+          "Server Components",
+          "Turbopack"
+        ]
+      },
+      "react": {
+        "version": "18.x",
+        "description": "UI库",
+        "constraints": {
+          "minimum": "18.2.0",
+          "recommended": "18.2.0"
+        }
+      }
+    },
+    "styling": {
+      "tailwindcss": {
+        "version": "3.3+",
+        "description": "CSS框架",
+        "constraints": {
+          "minimum": "3.3.0",
+          "recommended": "3.4.1"
+        }
+      },
+      "shadcn-ui": {
+        "version": "latest",
+        "description": "组件库",
+        "base": "Radix UI"
+      }
+    },
+    "state": {
+      "tanstack-query": {
+        "version": "5.x",
+        "description": "服务端状态管理",
+        "constraints": {
+          "minimum": "5.17.0",
+          "recommended": "5.20.5"
+        }
+      },
+      "zustand": {
+        "version": "4.x",
+        "description": "客户端状态管理",
+        "constraints": {
+          "minimum": "4.4.0",
+          "recommended": "4.5.0"
+        }
+      }
+    },
+    "forms": {
+      "react-hook-form": {
+        "version": "7.x",
+        "description": "表单处理",
+        "constraints": {
+          "minimum": "7.48.0",
+          "recommended": "7.49.3"
+        }
+      },
+      "zod": {
+        "version": "3.x",
+        "description": "数据验证",
+        "constraints": {
+          "minimum": "3.22.0",
+          "recommended": "3.22.4"
+        }
+      }
+    }
+  },
+  "devtools": {
+    "testing": {
+      "vitest": {
+        "version": "1.x",
+        "description": "测试框架",
+        "constraints": {
+          "minimum": "1.2.0",
+          "recommended": "1.2.2"
+        }
+      },
+      "testcontainers": {
+        "version": "10.x",
+        "description": "集成测试容器",
+        "constraints": {
+          "minimum": "10.5.0",
+          "recommended": "10.6.0"
+        }
+      }
+    },
+    "monitoring": {
+      "pino": {
+        "version": "8.x",
+        "description": "日志记录",
+        "constraints": {
+          "minimum": "8.17.0",
+          "recommended": "8.18.0"
+        }
+      },
+      "opentelemetry": {
+        "version": "1.x",
+        "description": "可观测性",
+        "constraints": {
+          "minimum": "1.19.0",
+          "recommended": "1.20.0"
+        }
+      }
+    }
+  },
+  "infrastructure": {
+    "containerization": {
+      "docker": {
+        "version": "24.x",
+        "description": "容器化平台",
+        "constraints": {
+          "minimum": "24.0.0",
+          "recommended": "24.0.7"
+        }
+      },
+      "kubernetes": {
+        "version": "1.28+",
+        "description": "容器编排",
+        "constraints": {
+          "minimum": "1.28.0",
+          "recommended": "1.29.1"
+        }
+      }
+    },
+    "proxy": {
+      "nginx": {
+        "version": "1.25+",
+        "description": "反向代理",
+        "constraints": {
+          "minimum": "1.25.0",
+          "recommended": "1.25.4"
+        }
+      }
+    }
+  },
+  "compliance": {
+    "security": {
+      "tls": "1.3",
+      "encryption": "AES-256",
+      "hashing": "bcrypt/argon2"
+    },
+    "standards": [
+      "OWASP Top 10",
+      "PCI DSS Level 1",
+      "ISO 27001"
+    ]
+  },
+  "lifecycle": {
+    "support_policy": {
+      "lts_only": true,
+      "security_updates": "自动应用",
+      "major_upgrades": "季度评估",
+      "eol_handling": "提前6个月迁移"
+    },
+    "update_schedule": {
+      "security": "立即",
+      "minor": "月度",
+      "major": "季度规划"
+    }
+  }
+}

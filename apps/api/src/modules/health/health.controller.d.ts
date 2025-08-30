@@ -1,0 +1,8 @@
+import { HealthService } from './health.service';
+export declare class HealthController {
+    private readonly healthService;
+    constructor(healthService: HealthService);
+    getHealth(): Promise<import("./health.service").HealthCheck>;
+    getMetrics(): Promise<import("./health.service").Metrics>;
+}
+//# sourceMappingURL=health.controller.d.ts.map

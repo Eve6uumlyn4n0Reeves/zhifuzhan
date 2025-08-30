@@ -1,0 +1,218 @@
+# CI版本探针 - 技术栈版本合规性检查
+name: Version Compliance Check
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  schedule:
+    # 每周一早上8点检查版本更新
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+jobs:
+  version-audit:
+    name: 技术栈版本审计
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout代码
+      uses: actions/checkout@v4
+      
+    - name: 设置Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version-file: '.nvmrc'
+        cache: 'npm'
+        
+    - name: 验证versions.json格式
+      run: |
+        echo "验证versions.json文件格式..."
+        if ! jq empty versions.json; then
+          echo "❌ versions.json格式错误"
+          exit 1
+        fi
+        echo "✅ versions.json格式正确"
+        
+    - name: 检查Node.js版本合规性
+      run: |
+        echo "检查Node.js版本..."
+        REQUIRED_NODE=$(jq -r '.runtime.node.constraints.minimum' versions.json)
+        CURRENT_NODE=$(node --version | sed 's/v//')
+        
+        if ! npx semver $CURRENT_NODE -r ">=$REQUIRED_NODE"; then
+          echo "❌ Node.js版本不符合要求: 当前 $CURRENT_NODE, 要求 >=$REQUIRED_NODE"
+          exit 1
+        fi
+        echo "✅ Node.js版本符合要求: $CURRENT_NODE"
+        
+    - name: 检查TypeScript版本
+      run: |
+        echo "检查TypeScript版本..."
+        if [ -f "package.json" ]; then
+          TS_VERSION=$(npm list typescript --depth=0 --json 2>/dev/null | jq -r '.dependencies.typescript.version // empty')
+          REQUIRED_TS=$(jq -r '.runtime.typescript.constraints.minimum' versions.json)
+          
+          if [ -n "$TS_VERSION" ] && [ "$TS_VERSION" != "null" ]; then
+            if ! npx semver $TS_VERSION -r ">=$REQUIRED_TS"; then
+              echo "❌ TypeScript版本不符合要求: 当前 $TS_VERSION, 要求 >=$REQUIRED_TS"
+              exit 1
+            fi
+            echo "✅ TypeScript版本符合要求: $TS_VERSION"
+          else
+            echo "⚠️ 未检测到TypeScript依赖"
+          fi
+        fi
+        
+    - name: 检查关键依赖版本
+      run: |
+        echo "检查关键依赖版本..."
+        
+        # 检查NestJS版本
+        if npm list @nestjs/core --depth=0 >/dev/null 2>&1; then
+          NEST_VERSION=$(npm list @nestjs/core --depth=0 --json | jq -r '.dependencies."@nestjs/core".version')
+          REQUIRED_NEST=$(jq -r '.backend.framework.nestjs.constraints.minimum' versions.json)
+          
+          if ! npx semver $NEST_VERSION -r ">=$REQUIRED_NEST"; then
+            echo "❌ NestJS版本不符合要求: 当前 $NEST_VERSION, 要求 >=$REQUIRED_NEST"
+            exit 1
+          fi
+          echo "✅ NestJS版本符合要求: $NEST_VERSION"
+        fi
+        
+        # 检查Next.js版本
+        if npm list next --depth=0 >/dev/null 2>&1; then
+          NEXT_VERSION=$(npm list next --depth=0 --json | jq -r '.dependencies.next.version')
+          REQUIRED_NEXT=$(jq -r '.frontend.framework.nextjs.constraints.minimum' versions.json)
+          
+          if ! npx semver $NEXT_VERSION -r ">=$REQUIRED_NEXT"; then
+            echo "❌ Next.js版本不符合要求: 当前 $NEXT_VERSION, 要求 >=$REQUIRED_NEXT"
+            exit 1
+          fi
+          echo "✅ Next.js版本符合要求: $NEXT_VERSION"
+        fi
+        
+    - name: 检查安全漏洞
+      run: |
+        echo "检查依赖安全漏洞..."
+        if [ -f "package.json" ]; then
+          npm audit --audit-level=high
+        fi
+        
+    - name: 生成版本报告
+      run: |
+        echo "生成版本合规性报告..."
+        cat > version-report.md << 'EOF'
+        # 版本合规性报告
+        
+        **检查时间**: $(date -u +"%Y-%m-%d %H:%M:%S UTC")
+        **Git提交**: ${{ github.sha }}
+        **分支**: ${{ github.ref_name }}
+        
+        ## 运行时版本
+        - **Node.js**: $(node --version)
+        - **npm**: $(npm --version)
+        
+        ## 关键依赖版本
+        EOF
+        
+        if [ -f "package.json" ]; then
+          echo "### 后端依赖" >> version-report.md
+          npm list @nestjs/core --depth=0 2>/dev/null | grep @nestjs/core >> version-report.md || echo "- NestJS: 未安装" >> version-report.md
+          npm list drizzle-orm --depth=0 2>/dev/null | grep drizzle-orm >> version-report.md || echo "- Drizzle ORM: 未安装" >> version-report.md
+          
+          echo "### 前端依赖" >> version-report.md
+          npm list next --depth=0 2>/dev/null | grep next >> version-report.md || echo "- Next.js: 未安装" >> version-report.md
+          npm list react --depth=0 2>/dev/null | grep react >> version-report.md || echo "- React: 未安装" >> version-report.md
+        fi
+        
+        echo "## 合规性状态" >> version-report.md
+        echo "✅ 所有版本检查通过" >> version-report.md
+        
+    - name: 上传版本报告
+      uses: actions/upload-artifact@v4
+      with:
+        name: version-compliance-report
+        path: version-report.md
+        retention-days: 30
+        
+  docker-version-check:
+    name: Docker镜像版本检查
+    runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
+    
+    steps:
+    - name: Checkout代码
+      uses: actions/checkout@v4
+      
+    - name: 检查Dockerfile版本
+      run: |
+        echo "检查Dockerfile中的基础镜像版本..."
+        
+        if [ -f "Dockerfile" ]; then
+          # 检查Node.js基础镜像版本
+          NODE_IMAGE=$(grep "FROM node:" Dockerfile | head -1 | cut -d' ' -f2)
+          REQUIRED_NODE=$(jq -r '.runtime.node.constraints.minimum' versions.json | cut -d'.' -f1)
+          
+          if [[ $NODE_IMAGE == *"node:$REQUIRED_NODE"* ]]; then
+            echo "✅ Dockerfile Node.js版本符合要求: $NODE_IMAGE"
+          else
+            echo "❌ Dockerfile Node.js版本可能不符合要求: $NODE_IMAGE"
+            echo "要求: node:$REQUIRED_NODE.x"
+          fi
+        fi
+        
+        # 检查docker-compose.yml中的服务版本
+        if [ -f "docker-compose.yml" ]; then
+          echo "检查docker-compose.yml服务版本..."
+          
+          # PostgreSQL版本检查
+          if grep -q "postgres:" docker-compose.yml; then
+            PG_VERSION=$(grep "postgres:" docker-compose.yml | head -1 | cut -d':' -f3)
+            echo "PostgreSQL版本: $PG_VERSION"
+          fi
+          
+          # Redis版本检查
+          if grep -q "redis:" docker-compose.yml; then
+            REDIS_VERSION=$(grep "redis:" docker-compose.yml | head -1 | cut -d':' -f3)
+            echo "Redis版本: $REDIS_VERSION"
+          fi
+        fi
+        
+  security-scan:
+    name: 安全扫描
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    
+    steps:
+    - name: Checkout代码
+      uses: actions/checkout@v4
+      
+    - name: 运行Trivy漏洞扫描
+      uses: aquasecurity/trivy-action@master
+      with:
+        scan-type: 'fs'
+        scan-ref: '.'
+        format: 'sarif'
+        output: 'trivy-results.sarif'
+        
+    - name: 上传扫描结果
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: 'trivy-results.sarif'
+        
+  notify-on-failure:
+    name: 失败通知
+    runs-on: ubuntu-latest
+    needs: [version-audit, docker-version-check]
+    if: failure()
+    
+    steps:
+    - name: 发送失败通知
+      run: |
+        echo "版本合规性检查失败，请检查以下内容："
+        echo "1. versions.json文件格式是否正确"
+        echo "2. 当前使用的技术栈版本是否符合要求"
+        echo "3. 是否存在安全漏洞需要修复"
+        echo "4. Docker镜像版本是否需要更新"

@@ -1,0 +1,42 @@
+{
+  "name": "payment-platform",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=20 <21"
+  },
+  "packageManager": "pnpm@8",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "test": "turbo run test",
+    "ci:check": "pnpm lint && pnpm type-check && pnpm test",
+    "test:unit": "turbo run test:unit",
+    "test:e2e": "turbo run test:e2e",
+    "clean": "turbo run clean",
+    "db:generate": "pnpm --filter=@payment-platform/database db:generate",
+    "db:migrate": "pnpm --filter=@payment-platform/database db:migrate",
+    "db:studio": "pnpm --filter=@payment-platform/database db:studio",
+    "dev:up": "docker-compose -f docker-compose.dev.yml up -d",
+    "dev:down": "docker-compose -f docker-compose.dev.yml down",
+    "dev:wait": "bash ./scripts/wait-for-services.sh",
+    "dev:setup": "pnpm install && pnpm dev:up && pnpm dev:wait && pnpm db:migrate"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/uuid": "^9.0.7",
+    "turbo": "^1.12.4",
+    "typescript": "^5.3.3",
+    "uuid": "^9.0.1"
+  },
+  "dependencies": {
+    "@nestjs/axios": "^4.0.1",
+    "@nestjs/event-emitter": "^3.0.1",
+    "@opentelemetry/api": "^1.9.0",
+    "@types/jest": "^30.0.0",
+    "aws-sdk": "^2.1692.0",
+    "fastify-raw-body": "^5.0.0"
+  }
+}

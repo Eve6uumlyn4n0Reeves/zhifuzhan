@@ -1,0 +1,64 @@
+{
+  "app.title": "支付平台 - Payment Platform",
+  "app.description": "现代化的支付处理平台",
+
+  "nav.home": "首页",
+  "nav.orders": "订单",
+  "nav.payments": "支付",
+  "nav.login": "登录",
+  "nav.logout": "退出",
+  "nav.me": "我的",
+
+  "common.loading": "加载中...",
+  "common.error": "加载失败",
+  "common.empty": "暂无数据",
+  "common.submitting": "提交中...",
+  "common.optional": "可选",
+
+  "btn.createOrder": "创建订单",
+  "btn.addItem": "添加商品",
+  "btn.remove": "移除",
+  "btn.viewDetails": "详情",
+  "btn.payNow": "去支付",
+  "btn.creating": "创建中...",
+  "btn.returnOrder": "返回订单",
+  "btn.cancel": "取消订单",
+  "btn.refresh": "刷新",
+  "btn.copy": "复制单号",
+
+  "orders.list.title": "订单列表",
+  "orders.new.title": "新建订单",
+  "orders.detail.title": "订单详情",
+  "orders.detail.basicInfo": "基本信息",
+  "orders.detail.items": "商品项",
+  "orders.empty": "暂无订单",
+  "orders.fields.sku": "SKU",
+  "orders.fields.quantity": "数量",
+  "orders.fields.coupon": "优惠券",
+  "orders.fields.notes": "备注",
+  "orders.labels.orderNo": "订单号",
+  "orders.labels.status": "状态",
+  "orders.labels.amount": "金额",
+
+  "payments.list.title": "支付记录",
+  "payments.result.title": "支付结果",
+  "payments.result.tip": "支付完成后，系统将自动更新订单状态。如未看到更新，请稍后刷新订单详情页。",
+  "payments.create.title": "创建支付",
+  "payments.create.alipay": "支付宝",
+  "payments.create.wechat": "微信支付",
+  "payments.create.amount": "支付金额",
+  "payments.create.disabled": "不可创建（非待支付）",
+
+  "login.title": "登录",
+  "login.btn": "使用企业身份登录",
+  "login.redirecting": "跳转中...",
+  "login.success": "登录成功",
+
+  "me.title": "我的信息",
+
+  "toast.order.created": "订单创建成功",
+  "toast.order.cancelled": "订单已取消",
+  "toast.order.copiedOrderNo": "订单号已复制",
+  "toast.payment.created.success": "支付成功，订单已更新"
+}
+

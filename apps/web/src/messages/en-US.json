@@ -1,0 +1,62 @@
+{
+  "app.title": "Payment Platform",
+  "app.description": "A modern payment processing platform",
+
+  "nav.home": "Home",
+  "nav.orders": "Orders",
+  "nav.payments": "Payments",
+  "nav.login": "Login",
+  "nav.logout": "Logout",
+  "nav.me": "Me",
+
+  "common.loading": "Loading...",
+  "common.error": "Load failed",
+  "common.empty": "No data",
+  "common.submitting": "Submitting...",
+  "common.optional": "Optional",
+
+  "btn.createOrder": "Create Order",
+  "btn.addItem": "Add Item",
+  "btn.remove": "Remove",
+  "btn.viewDetails": "Details",
+  "btn.payNow": "Pay Now",
+  "btn.creating": "Creating...",
+  "btn.returnOrder": "Back to Order",
+  "btn.cancel": "Cancel Order",
+  "btn.refresh": "Refresh",
+  "btn.copy": "Copy",
+
+  "orders.list.title": "Orders",
+  "orders.new.title": "New Order",
+  "orders.detail.title": "Order Detail",
+  "orders.detail.basicInfo": "Basic Info",
+  "orders.detail.items": "Items",
+  "orders.empty": "No orders",
+  "orders.fields.sku": "SKU",
+  "orders.fields.quantity": "Quantity",
+  "orders.fields.coupon": "Coupon",
+  "orders.fields.notes": "Notes",
+  "orders.labels.orderNo": "Order No.",
+  "orders.labels.status": "Status",
+  "orders.labels.amount": "Amount",
+
+  "payments.list.title": "Payments",
+  "payments.result.title": "Payment Result",
+  "payments.result.tip": "After payment, the system will update the order automatically. If not, please refresh later.",
+  "payments.create.title": "Create Payment",
+  "payments.create.alipay": "Alipay",
+  "payments.create.wechat": "WeChat Pay",
+  "payments.create.amount": "Amount",
+  "payments.create.disabled": "Unavailable (not pending)",
+
+  "login.title": "Login",
+  "login.btn": "Sign in with Enterprise",
+  "login.redirecting": "Redirecting...",
+  "login.success": "Signed in",
+
+  "me.title": "My Profile",
+
+  "toast.order.created": "Order created",
+  "toast.payment.created.success": "Payment success. Order updated"
+}
+
